@@ -1,0 +1,17 @@
+<ul class="karya">
+  {{ range hugo.Data.karya }}
+  <li class="{{ if .tayang }}karya-tayang{{ end }}">
+    {{ with .ikon }}<img src="{{ . | relURL }}" width="56" height="56" alt="">{{ else }}<span class="ikon-kosong" aria-hidden="true"></span>{{ end }}
+    <div>
+      <h3>{{ .nama }}</h3>
+      <p class="status">{{ .status }}</p>
+      <p>{{ .ringkas }}</p>
+      {{ with .tautan }}
+      <p class="tautan-baris">
+        {{ range . }}<a href="{{ .url }}">{{ .teks }}</a>{{ end }}
+      </p>
+      {{ end }}
+    </div>
+  </li>
+  {{ end }}
+</ul>

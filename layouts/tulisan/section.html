@@ -1,0 +1,13 @@
+{{ define "main" }}
+<div class="kolom">
+  <h1 class="judul-halaman">{{ .Title }}</h1>
+  <p class="lead">Catatan, pelajaran, dan isi pikiran. Ditulis pelan-pelan.</p>
+  <div class="blok">
+    {{ if .Pages }}
+      {{ partial "daftar-tulisan.html" .Pages }}
+    {{ else }}
+      <p class="redam">Belum ada tulisan. Yang pertama sedang saya tulis.</p>
+    {{ end }}
+  </div>
+</div>
+{{ end }}

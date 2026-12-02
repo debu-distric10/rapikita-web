@@ -1,0 +1,37 @@
+{{ define "main" }}
+<section class="pembuka kolom">
+  <h1 class="judul-nama">Achmad</h1>
+  <p class="lead">Orang Indonesia di Jepang. Saya membuat aplikasi, menulis, dan belajar berbisnis, lalu mencatat prosesnya di sini.</p>
+</section>
+
+<section class="blok kolom" aria-labelledby="h-perjalanan">
+  <h2 id="h-perjalanan" class="judul-blok">Perjalanan</h2>
+  <ol class="garis-waktu">
+    {{ range hugo.Data.perjalanan }}
+    <li>
+      <p class="tanggal">{{ .tanggal }}</p>
+      <div>
+        <p class="garis-waktu-judul">{{ .judul }}</p>
+        <p class="redam">{{ .detail }}</p>
+      </div>
+    </li>
+    {{ end }}
+  </ol>
+</section>
+
+<section class="blok kolom" aria-labelledby="h-tulisan">
+  <h2 id="h-tulisan" class="judul-blok">Tulisan terbaru</h2>
+  {{ $tulisan := first 3 (where site.RegularPages "Section" "tulisan") }}
+  {{ if $tulisan }}
+    {{ partial "daftar-tulisan.html" $tulisan }}
+    <p class="lanjut"><a href="{{ "tulisan/" | relURL }}">Semua tulisan</a></p>
+  {{ else }}
+    <p class="redam">Belum ada tulisan. Yang pertama sedang saya tulis.</p>
+  {{ end }}
+</section>
+
+<section class="blok kolom" aria-labelledby="h-karya">
+  <h2 id="h-karya" class="judul-blok">Karya</h2>
+  {{ partial "daftar-karya.html" . }}
+</section>
+{{ end }}

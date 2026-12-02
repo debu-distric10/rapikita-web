@@ -1,0 +1,11 @@
+<ul class="tulisan">
+  {{ range . }}
+  <li>
+    <time class="tanggal" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+    <div>
+      <p class="tulisan-judul"><a href="{{ .RelPermalink }}">{{ .Title }}</a></p>
+      {{ with .Description }}<p class="redam">{{ . }}</p>{{ end }}
+    </div>
+  </li>
+  {{ end }}
+</ul>

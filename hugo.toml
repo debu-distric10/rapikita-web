@@ -1,0 +1,23 @@
+baseURL = "https://rapikita.com/"
+locale = "id"
+defaultContentLanguage = "id"
+title = "Achmad"
+# Hanya halaman, bagian, dan RSS yang dipakai.
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  deskripsi = "Catatan perjalanan Achmad: aplikasi yang dibuat, tulisan, dan belajar berbisnis."
+  email = "yenrapi.app@gmail.com"
+
+[[menu.main]]
+  name = "Karya"
+  pageRef = "/karya"
+  weight = 10
+[[menu.main]]
+  name = "Tulisan"
+  pageRef = "/tulisan"
+  weight = 20
+[[menu.main]]
+  name = "Tentang"
+  pageRef = "/tentang"
+  weight = 30

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ site.Title }} · rapikita.com{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.deskripsi }}{{ end }}">
+  <meta name="theme-color" content="#2f4a8a">
+  <link rel="icon" href="{{ "yenrapi-icon.png" | relURL }}">
+  <link rel="preload" href="{{ "fonts/SchibstedGrotesk-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+  {{ with resources.Get "css/main.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+  {{ end }}
+  {{ range .AlternativeOutputFormats }}
+  <link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ site.Title }}">
+  {{ end }}
+</head>
+<body>
+  <a class="lewati" href="#isi">Langsung ke isi halaman</a>
+  {{ partial "kepala.html" . }}
+  <main id="isi">
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ partial "kaki.html" . }}
+</body>
+</html>

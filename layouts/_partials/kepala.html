@@ -1,0 +1,9 @@
+<header class="kepala kolom">
+  <a class="nama-situs" href="{{ "/" | relURL }}">{{ site.Title }}</a>
+  <nav aria-label="Menu utama">
+    {{ $saatIni := . }}
+    {{ range site.Menus.main }}
+      <a href="{{ .URL }}"{{ if or ($saatIni.IsMenuCurrent "main" .) ($saatIni.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a>
+    {{ end }}
+  </nav>
+</header>

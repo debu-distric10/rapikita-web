@@ -1,0 +1,13 @@
+{{ define "main" }}
+<article class="kolom bacaan">
+  <header>
+    <h1 class="judul-halaman">{{ .Title }}</h1>
+    {{ if eq .Section "tulisan" }}
+    <p class="redam"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time> &middot; {{ .ReadingTime }} menit baca</p>
+    {{ end }}
+  </header>
+  <div class="isi-tulisan">
+    {{ .Content }}
+  </div>
+</article>
+{{ end }}
