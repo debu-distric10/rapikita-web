@@ -3,13 +3,13 @@
    Ciri visual yang diulang: deretan kotak dari miring menjadi lurus, satu kotak terakhir masih kosong. */
 @font-face {
   font-family: "Figtree";
-  src: url("/fonts/Figtree-latin.woff2") format("woff2");
+  src: url("../fonts/Figtree-latin.woff2") format("woff2");
   font-weight: 300 900;
   font-display: swap;
 }
 @font-face {
   font-family: "Literata";
-  src: url("/fonts/Literata-latin.woff2") format("woff2");
+  src: url("../fonts/Literata-latin.woff2") format("woff2");
   font-weight: 200 900;
   font-display: swap;
 }

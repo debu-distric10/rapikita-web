@@ -1,5 +1,5 @@
 <header class="kepala">
-  <a class="nama-situs" href="{{ "/" | relURL }}">{{ site.Title }}</a>
+  <a class="nama-situs" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
   <nav aria-label="Menu utama">
     {{ $saatIni := . }}
     {{ range site.Menus.main }}

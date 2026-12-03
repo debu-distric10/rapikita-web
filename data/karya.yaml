@@ -3,7 +3,7 @@
   tayang: true
   waktu: "Tayang di Google Play 9 November 2026, di App Store 1 Desember 2026"
   ringkas: "Aplikasi keuangan untuk orang Indonesia di Jepang. Mencatat uang dalam Yen dan Rupiah, membaca slip gaji dari foto, dan mengatur target tabungan."
-  gambar: "/gambar/hp-yenrapi.png"
+  gambar: "gambar/hp-yenrapi.png"
   gambar_alt: "Beranda YenRapi di iPhone, dengan data contoh"
   tautan:
     - teks: "App Store"

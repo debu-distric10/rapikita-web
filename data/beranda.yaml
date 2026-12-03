@@ -4,8 +4,8 @@
 semboyan: "Merapikan hidup bersama, termasuk hidup saya sendiri."
 bukti: "Pekerja konstruksi di Jepang, bukan programmer. Aplikasi pertama saya sudah tayang di App Store dan Google Play."
 
-# Gambar pembuka. Ganti dengan foto asli (mendatar, bagian bawah agak gelap), mis. /gambar/pembuka.jpg
-gambar_pembuka: "/gambar/pembuka.svg"
+# Gambar pembuka. Ganti dengan foto asli (mendatar, bagian bawah agak gelap), mis. gambar/pembuka.jpg
+gambar_pembuka: "gambar/pembuka.svg"
 
 suara:
   - "Saya Achmad, orang Indonesia yang tinggal dan bekerja di Jepang. Yang ingin saya lakukan: melihat masalah di sekitar saya, lalu memecahkannya satu per satu sesuai kemampuan, dan mencatat jalannya supaya teman-teman berani ikut memulai."
@@ -14,12 +14,12 @@ suara:
 pita_jepang:
   judul: "Sekarang, Jepang."
   teks: "Masalah yang saya lihat: keuangan perantau, termasuk keuangan saya sendiri. Buka Excel itu ribet, jadi saya buat yang lebih simpel."
-  gambar: "/gambar/jepang.svg"
+  gambar: "gambar/jepang.svg"
 
 pita_indonesia:
   judul: "Nanti, Indonesia."
   teks: "Masalah berikutnya, satu per satu, sesuai kemampuan. Mungkin pertanian, mungkin peternakan."
-  gambar: "/gambar/indonesia.svg"
+  gambar: "gambar/indonesia.svg"
 
 jalan_pengantar: "Dari tidak bisa memasang alatnya, sampai tayang di dua toko aplikasi."
 
