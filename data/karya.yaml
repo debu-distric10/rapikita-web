@@ -1,18 +1,20 @@
+# Karya diurutkan sesuai urutan dibuat. Nomor "Karya 1, 2, ..." muncul otomatis.
 - nama: "YenRapi"
-  status: "Sudah tayang"
   tayang: true
-  ikon: "/yenrapi-icon.png"
+  waktu: "Tayang di Google Play 9 November 2026, di App Store 1 Desember 2026"
   ringkas: "Aplikasi keuangan untuk orang Indonesia di Jepang. Mencatat uang dalam Yen dan Rupiah, membaca slip gaji dari foto, dan mengatur target tabungan."
+  gambar: "/gambar/hp-yenrapi.png"
+  gambar_alt: "Beranda YenRapi di iPhone, dengan data contoh"
   tautan:
     - teks: "App Store"
       url: "https://apps.apple.com/app/id6840975702"
     - teks: "Google Play"
       url: "https://play.google.com/store/apps/details?id=com.yenrapi.app"
-    - teks: "Panduan dan kebijakan privasi"
-      # Ganti ke yenrapi.rapikita.com setelah DNS dipasang.
+    - teks: "Panduan dan privasi"
+      # Alamat ini tercatat di toko aplikasi. Jangan diganti sebelum alamat baru benar-benar hidup.
       url: "https://debu-distric10.github.io/yenrapi-web/"
 - nama: "RupiahRapi"
-  status: "Sedang disiapkan"
   tayang: false
-  ringkas: "Aplikasi berikutnya dari perjalanan yang sama. Kabarnya akan ditulis di sini."
+  waktu: ""
+  ringkas: "Sedang disiapkan, untuk saat saya pulang dan hidup di Indonesia."
   tautan: []

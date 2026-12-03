@@ -1,0 +1,44 @@
+# Isi beranda rapikita.com. Ubah kata-katanya di sini, tanpa menyentuh kode.
+# Pegangan isi: docs/visi.md
+
+semboyan: "Merapikan hidup bersama, termasuk hidup saya sendiri."
+bukti: "Pekerja konstruksi di Jepang, bukan programmer. Aplikasi pertama saya sudah tayang di App Store dan Google Play."
+
+# Gambar pembuka. Ganti dengan foto asli (mendatar, bagian bawah agak gelap), mis. /gambar/pembuka.jpg
+gambar_pembuka: "/gambar/pembuka.svg"
+
+suara:
+  - "Saya Achmad, orang Indonesia yang tinggal dan bekerja di Jepang. Yang ingin saya lakukan: melihat masalah di sekitar saya, lalu memecahkannya satu per satu sesuai kemampuan, dan mencatat jalannya supaya teman-teman berani ikut memulai."
+  - "Untuk teman-teman Indonesia yang bekerja di Jepang, dan nanti untuk yang di kampung halaman."
+
+pita_jepang:
+  judul: "Sekarang, Jepang."
+  teks: "Masalah yang saya lihat: keuangan perantau, termasuk keuangan saya sendiri. Buka Excel itu ribet, jadi saya buat yang lebih simpel."
+  gambar: "/gambar/jepang.svg"
+
+pita_indonesia:
+  judul: "Nanti, Indonesia."
+  teks: "Masalah berikutnya, satu per satu, sesuai kemampuan. Mungkin pertanian, mungkin peternakan."
+  gambar: "/gambar/indonesia.svg"
+
+jalan_pengantar: "Dari tidak bisa memasang alatnya, sampai tayang di dua toko aplikasi."
+
+sekarang:
+  diperbarui: "3 Desember 2026"
+  daftar:
+    - "Menjaga YenRapi yang baru tayang."
+    - "Menyiapkan RupiahRapi."
+    - "Membangun situs ini."
+  # Janji terbuka. Kosongkan ("") supaya tidak tampil. Contoh: "RupiahRapi tayang sebelum 31 Januari 2027."
+  janji: ""
+
+pelajaran:
+  - "Mengaku \"saya bingung\" bukan kelemahan, justru pintu masuk untuk dibantu."
+  - "Cepat bukan berarti baik. Ritme pelan tapi matang ternyata lebih menenangkan."
+  - "Ide yang benar menurut data belum tentu menarik bagi manusia."
+
+pegangan:
+  - "Membuat alat dari masalah nyata yang saya alami sendiri, pelan tapi matang."
+  - "Menulis perjalanannya apa adanya, termasuk ragu dan gagal."
+  - "Menjaga kepercayaan orang: data mereka milik mereka, dan janji ditepati."
+  - "Berbagi cara, supaya orang lain berani memulai."

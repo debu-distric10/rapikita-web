@@ -6,16 +6,16 @@ title = "Achmad"
 disableKinds = ["taxonomy", "term"]
 
 [params]
-  deskripsi = "Catatan perjalanan Achmad: aplikasi yang dibuat, tulisan, dan belajar berbisnis."
+  deskripsi = "Achmad, orang Indonesia di Jepang. Merapikan hidup bersama: aplikasi yang saya buat, tulisan, dan catatan perjalanannya."
   email = "yenrapi.app@gmail.com"
 
 [[menu.main]]
-  name = "Karya"
-  pageRef = "/karya"
-  weight = 10
-[[menu.main]]
   name = "Tulisan"
   pageRef = "/tulisan"
+  weight = 10
+[[menu.main]]
+  name = "Karya"
+  pageRef = "/karya"
   weight = 20
 [[menu.main]]
   name = "Tentang"

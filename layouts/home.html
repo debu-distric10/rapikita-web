@@ -1,37 +1,90 @@
 {{ define "main" }}
-<section class="pembuka kolom">
-  <h1 class="judul-nama">Achmad</h1>
-  <p class="lead">Orang Indonesia di Jepang. Saya membuat aplikasi, menulis, dan belajar berbisnis, lalu mencatat prosesnya di sini.</p>
+{{ $b := hugo.Data.beranda }}
+
+{{/* Pembuka: satu layar penuh. Gambar di belakang bergerak lebih lambat; kotak miring jadi lurus saat digulir. */}}
+<section class="pembuka terang">
+  <img class="latar-pembuka" src="{{ $b.gambar_pembuka | relURL }}" alt="" aria-hidden="true" fetchpriority="high">
+  <div class="redup" aria-hidden="true"></div>
+  {{ partial "kepala.html" . }}
+  <div class="judul-pembuka">
+    <div class="kotak-kotak" aria-hidden="true">
+      <span class="kotak" style="--r: -28deg; --y: -6px"></span>
+      <span class="kotak" style="--r: 19deg; --y: 8px"></span>
+      <span class="kotak" style="--r: -14deg; --y: -3px"></span>
+      <span class="kotak" style="--r: 8deg; --y: 5px"></span>
+      <span class="kotak" style="--r: -4deg; --y: -2px"></span>
+      <span></span>
+      <span class="kosong"></span>
+    </div>
+    <h1 class="judul-rapi">Rapi kita.</h1>
+    <p class="semboyan">{{ $b.semboyan }}</p>
+    <p class="bukti">{{ $b.bukti }}</p>
+  </div>
 </section>
 
-<section class="blok kolom" aria-labelledby="h-perjalanan">
-  <h2 id="h-perjalanan" class="judul-blok">Perjalanan</h2>
-  <ol class="garis-waktu">
+<section class="suara kolom-baca" aria-label="Tentang saya">
+  {{ range $b.suara }}<p>{{ . }}</p>{{ end }}
+</section>
+
+{{ partial "pita.html" (dict "isi" $b.pita_jepang "hijau" false) }}
+
+<section class="bagian kolom" aria-labelledby="h-jalan">
+  <h2 id="h-jalan" class="judul-blok">Jalan yang sudah ditempuh</h2>
+  <p class="pengantar">{{ $b.jalan_pengantar }}</p>
+  <ol class="jalan">
     {{ range hugo.Data.perjalanan }}
     <li>
-      <p class="tanggal">{{ .tanggal }}</p>
-      <div>
-        <p class="garis-waktu-judul">{{ .judul }}</p>
-        <p class="redam">{{ .detail }}</p>
-      </div>
+      <p class="jalan-tanggal">{{ .tanggal }}</p>
+      <p>{{ .teks }}</p>
     </li>
     {{ end }}
   </ol>
 </section>
 
-<section class="blok kolom" aria-labelledby="h-tulisan">
-  <h2 id="h-tulisan" class="judul-blok">Tulisan terbaru</h2>
-  {{ $tulisan := first 3 (where site.RegularPages "Section" "tulisan") }}
-  {{ if $tulisan }}
-    {{ partial "daftar-tulisan.html" $tulisan }}
-    <p class="lanjut"><a href="{{ "tulisan/" | relURL }}">Semua tulisan</a></p>
-  {{ else }}
-    <p class="redam">Belum ada tulisan. Yang pertama sedang saya tulis.</p>
-  {{ end }}
+<div class="bagian kolom dua">
+  <section class="utama" aria-labelledby="h-tulisan">
+    <h2 id="h-tulisan" class="judul-blok">Tulisan</h2>
+    {{ $tulisan := first 3 (where site.RegularPages "Section" "tulisan") }}
+    <div class="garis-tebal">
+      {{ with $tulisan }}
+        {{ partial "daftar-tulisan.html" . }}
+        <p class="lanjut"><a href="{{ "tulisan/" | relURL }}">Semua tulisan</a></p>
+      {{ else }}
+        <p class="tulisan-kosong">Tulisan pertama sedang saya tulis.</p>
+      {{ end }}
+    </div>
+    {{ with $b.pelajaran }}
+    <h3 class="judul-kecil">Pelajaran singkat</h3>
+    <ul class="daftar-serif">
+      {{ range . }}<li>{{ . }}</li>{{ end }}
+    </ul>
+    {{ end }}
+  </section>
+  <section class="samping" aria-labelledby="h-sekarang">
+    <h2 id="h-sekarang" class="judul-blok">Sedang saya kerjakan</h2>
+    <ul class="sekarang">
+      {{ range $b.sekarang.daftar }}<li>{{ . }}</li>{{ end }}
+    </ul>
+    <p class="diperbarui">Diperbarui {{ $b.sekarang.diperbarui }}</p>
+    {{ with $b.sekarang.janji }}
+    <div class="janji">
+      <p class="janji-judul">Janji berikutnya</p>
+      <p>{{ . }}</p>
+    </div>
+    {{ end }}
+  </section>
+</div>
+
+<section id="karya" class="kolom" aria-labelledby="h-karya">
+  {{ partial "bagian-karya.html" (dict "judul" "Karya" "id" "h-karya") }}
 </section>
 
-<section class="blok kolom" aria-labelledby="h-karya">
-  <h2 id="h-karya" class="judul-blok">Karya</h2>
-  {{ partial "daftar-karya.html" . }}
+{{ partial "pita.html" (dict "isi" $b.pita_indonesia "hijau" true) }}
+
+<section class="bagian kolom-baca" aria-labelledby="h-pegangan">
+  <h2 id="h-pegangan" class="judul-blok">Yang saya pegang</h2>
+  <ul class="daftar-serif besar">
+    {{ range $b.pegangan }}<li>{{ . }}</li>{{ end }}
+  </ul>
 </section>
 {{ end }}

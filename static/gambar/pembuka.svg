@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice">
+  <!-- Ilustrasi sementara: jalan perumahan di Jepang menjelang malam. Ganti dengan foto asli. -->
+  <defs>
+    <linearGradient id="g-senja" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#151d45"/>
+      <stop offset="0.55" stop-color="#3a4687"/>
+      <stop offset="0.8" stop-color="#d98a5f"/>
+      <stop offset="1" stop-color="#f2b46e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#g-senja)"/>
+  <path fill="#2b3468" d="M0 700 V610 h90 v-40 h70 v60 h110 v-90 h60 v70 h140 v-30 h90 v60 h120 v-110 h80 v90 h150 v-50 h100 v70 h130 v-80 h90 v60 h180 v-40 h190 V700 Z"/>
+  <g fill="#12173a">
+    <polygon points="0,900 0,690 120,620 240,690 240,900"/>
+    <polygon points="260,900 260,720 360,660 460,720 460,900"/>
+    <polygon points="1080,900 1080,700 1220,630 1360,700 1360,900"/>
+    <polygon points="1380,900 1380,740 1490,680 1600,740 1600,900"/>
+  </g>
+  <g fill="#f3c26b">
+    <rect x="60" y="740" width="40" height="30"/>
+    <rect x="150" y="740" width="40" height="30"/>
+    <rect x="320" y="760" width="36" height="28"/>
+    <rect x="1130" y="740" width="44" height="30"/>
+    <rect x="1260" y="740" width="44" height="30"/>
+    <rect x="1430" y="780" width="36" height="28"/>
+  </g>
+  <rect y="900" width="1600" height="100" fill="#0d1130"/>
+  <g fill="#0d1130">
+    <rect x="520" y="260" width="14" height="640"/>
+    <rect x="480" y="300" width="94" height="8"/>
+    <rect x="1000" y="300" width="12" height="600"/>
+    <rect x="966" y="336" width="80" height="7"/>
+    <rect x="1530" y="240" width="14" height="660"/>
+  </g>
+  <g fill="none" stroke="#0d1130" stroke-width="3">
+    <path d="M0 330 Q260 380 527 304 Q760 360 1006 340 Q1270 390 1537 280 L1600 300"/>
+    <path d="M0 360 Q260 410 527 334 Q760 390 1006 370 Q1270 420 1537 310 L1600 330"/>
+  </g>
+  <ellipse cx="936" cy="905" rx="90" ry="14" fill="#eaf0fb" opacity="0.25"/>
+  <rect x="900" y="770" width="72" height="130" fill="#eaf0fb"/>
+  <rect x="910" y="782" width="52" height="40" fill="#8fb4e8"/>
+  <g fill="#d9534f"><rect x="912" y="834" width="10" height="18"/><rect x="940" y="834" width="10" height="18"/></g>
+  <g fill="#3a7bd5"><rect x="926" y="834" width="10" height="18"/><rect x="954" y="834" width="8" height="18"/></g>
+  <g fill="#0d1130">
+    <circle cx="760" cy="790" r="14"/>
+    <rect x="748" y="806" width="24" height="50" rx="8"/>
+    <rect x="770" y="810" width="12" height="28" rx="4"/>
+    <path d="M752 852 l-10 48 h10 l8 -40 z"/>
+    <path d="M768 852 l10 48 h-10 l-8 -40 z"/>
+  </g>
+</svg>

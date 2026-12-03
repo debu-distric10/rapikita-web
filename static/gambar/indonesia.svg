@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <!-- Ilustrasi sementara: sawah berundak dan pohon kelapa di pagi hari. Ganti dengan foto asli. -->
+  <defs>
+    <linearGradient id="g-pagi" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3c98e"/>
+      <stop offset="0.35" stop-color="#f8e3bd"/>
+      <stop offset="0.65" stop-color="#cfe3dc"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#g-pagi)"/>
+  <circle cx="1180" cy="210" r="70" fill="#fff1cf"/>
+  <path fill="#7c9a8f" d="M0 470 L260 300 L420 380 L640 220 L900 420 L1100 330 L1340 450 L1600 360 V600 H0 Z"/>
+  <path fill="#5f8a6e" d="M0 540 Q300 430 560 500 T1100 480 T1600 470 V640 H0 Z"/>
+  <path fill="#4f9150" d="M0 600 Q400 540 800 590 T1600 570 V900 H0 Z"/>
+  <path fill="none" stroke="#a9d38f" stroke-width="4" d="M0 600 Q400 540 800 590 T1600 570"/>
+  <path fill="#3f8044" d="M0 680 Q420 620 820 670 T1600 650 V900 H0 Z"/>
+  <path fill="none" stroke="#9bc983" stroke-width="4" d="M0 680 Q420 620 820 670 T1600 650"/>
+  <path fill="#346f3a" d="M0 760 Q380 700 800 750 T1600 735 V900 H0 Z"/>
+  <path fill="none" stroke="#8fbf78" stroke-width="4" d="M0 760 Q380 700 800 750 T1600 735"/>
+  <path fill="#2a5f31" d="M0 840 Q420 790 820 830 T1600 820 V900 H0 Z"/>
+  <path fill="none" stroke="#7fb06a" stroke-width="4" d="M0 840 Q420 790 820 830 T1600 820"/>
+  <path d="M1380 660 Q1395 540 1420 420" fill="none" stroke="#3a2e22" stroke-width="12"/>
+  <g fill="none" stroke="#24452c" stroke-width="14" stroke-linecap="round">
+    <path d="M1420 420 Q1350 380 1300 420"/>
+    <path d="M1420 420 Q1370 350 1330 340"/>
+    <path d="M1420 420 Q1470 350 1520 350"/>
+    <path d="M1420 420 Q1500 390 1540 440"/>
+    <path d="M1420 420 Q1430 360 1420 330"/>
+  </g>
+  <path d="M1510 690 Q1520 610 1540 540" fill="none" stroke="#3a2e22" stroke-width="9"/>
+  <g fill="none" stroke="#24452c" stroke-width="10" stroke-linecap="round">
+    <path d="M1540 540 Q1490 510 1455 540"/>
+    <path d="M1540 540 Q1580 490 1620 500"/>
+    <path d="M1540 540 Q1600 520 1620 570"/>
+    <path d="M1540 540 Q1530 490 1510 470"/>
+  </g>
+</svg>

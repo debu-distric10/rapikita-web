@@ -1,0 +1,11 @@
+{{/* Pita foto lebar penuh dengan gambar yang bergeser pelan (paralaks). Dipanggil dengan dict "isi" (judul, teks, gambar) dan "hijau" (bool). */}}
+{{ with .isi }}
+<section class="pita terang" aria-label="{{ .judul }}">
+  <img class="lapis-foto" src="{{ .gambar | relURL }}" alt="" aria-hidden="true" loading="lazy">
+  <div class="redup{{ if $.hijau }} redup-hijau{{ end }}" aria-hidden="true"></div>
+  <div class="pita-isi">
+    <p class="pita-judul">{{ .judul }}</p>
+    <p class="pita-teks">{{ .teks }}</p>
+  </div>
+</section>
+{{ end }}

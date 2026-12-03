@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <!-- Ilustrasi sementara: meja kerja malam hari dengan laptop dan slip gaji. Ganti dengan foto asli. -->
+  <defs>
+    <radialGradient id="g-lampu" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd99a" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffd99a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="#26305a"/>
+  <rect x="120" y="110" width="420" height="300" fill="#121a3d" stroke="#3a4677" stroke-width="12"/>
+  <circle cx="460" cy="170" r="28" fill="#f6e7b8"/>
+  <path fill="#1d2752" d="M126 404 V330 h60 v-30 h50 v50 h70 v-70 h40 v60 h80 v-40 h60 v40 h48 V404 Z"/>
+  <g fill="#f3c26b"><rect x="200" y="320" width="8" height="8"/><rect x="320" y="300" width="8" height="8"/><rect x="440" y="340" width="8" height="8"/></g>
+  <rect x="324" y="110" width="12" height="300" fill="#3a4677"/>
+  <circle cx="1150" cy="480" r="520" fill="url(#g-lampu)"/>
+  <rect y="640" width="1600" height="260" fill="#4a3426"/>
+  <rect y="640" width="1600" height="14" fill="#5d4331"/>
+  <rect x="950" y="380" width="400" height="262" rx="10" fill="#1b2240"/>
+  <rect x="966" y="396" width="368" height="230" fill="#e7ecf8"/>
+  <rect x="990" y="420" width="140" height="14" fill="#2f4a8a"/>
+  <rect x="990" y="448" width="320" height="70" rx="8" fill="#2f4a8a"/>
+  <rect x="990" y="536" width="200" height="10" fill="#b7c2dc"/>
+  <rect x="990" y="556" width="260" height="10" fill="#b7c2dc"/>
+  <rect x="990" y="576" width="160" height="10" fill="#b7c2dc"/>
+  <polygon points="900,640 1400,640 1440,662 860,662" fill="#9aa3b8"/>
+  <g transform="rotate(-8 760 700)">
+    <rect x="640" y="660" width="220" height="150" fill="#f7f4ec"/>
+    <g fill="#9aa0ad">
+      <rect x="660" y="680" width="80" height="8"/>
+      <rect x="660" y="700" width="180" height="6"/>
+      <rect x="660" y="716" width="180" height="6"/>
+      <rect x="660" y="732" width="120" height="6"/>
+      <rect x="660" y="756" width="56" height="34"/>
+      <rect x="722" y="756" width="56" height="34"/>
+      <rect x="784" y="756" width="56" height="34"/>
+    </g>
+  </g>
+  <rect x="1460" y="570" width="60" height="74" rx="8" fill="#d9e1ef"/>
+  <path d="M1520 588 q26 0 26 22 q0 22 -26 22" fill="none" stroke="#d9e1ef" stroke-width="8"/>
+</svg>

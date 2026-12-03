@@ -1,0 +1,25 @@
+{{/* Daftar karya bernomor + gambar HP karya pertama yang punya gambar. Dipanggil dengan dict "judul" (boleh kosong) dan "id". */}}
+{{ $gambar := index (where hugo.Data.karya "gambar" "!=" nil) 0 }}
+<div class="karya-bagian">
+  <div class="karya-daftar">
+    {{ with .judul }}<h2 id="{{ $.id }}" class="judul-blok">{{ . }}</h2>{{ end }}
+    {{ range $i, $k := hugo.Data.karya }}
+    <article class="karya-item{{ if not $k.tayang }} belum{{ end }}">
+      <p class="nomor-karya">Karya {{ add $i 1 }}</p>
+      <h3>{{ $k.nama }}</h3>
+      {{ with $k.waktu }}<p class="waktu-tayang">{{ . }}</p>{{ end }}
+      <p class="ringkas">{{ $k.ringkas }}</p>
+      {{ with $k.tautan }}
+      <p class="tautan-baris">
+        {{ range . }}<a href="{{ .url }}">{{ .teks }}</a>{{ end }}
+      </p>
+      {{ end }}
+    </article>
+    {{ end }}
+  </div>
+  {{ with $gambar }}
+  <div class="karya-gambar">
+    <img class="hp-naik" src="{{ .gambar | relURL }}" alt="{{ .gambar_alt }}" width="260" height="548" loading="lazy">
+  </div>
+  {{ end }}
+</div>
