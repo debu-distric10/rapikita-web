@@ -11,10 +11,12 @@
     - teks: "Google Play"
       url: "https://play.google.com/store/apps/details?id=com.yenrapi.app"
     - teks: "Panduan dan privasi"
-      # Alamat ini tercatat di toko aplikasi. Jangan diganti sebelum alamat baru benar-benar hidup.
-      url: "https://debu-distric10.github.io/yenrapi-web/"
+      # Sejak 5 Des 2026. Alamat lama (debu-distric10.github.io/yenrapi-web/) dialihkan ke sini.
+      url: "https://yenrapi.rapikita.com/"
 - nama: "RupiahRapi"
   tayang: false
   waktu: ""
   ringkas: "Sedang disiapkan, untuk saat saya pulang dan hidup di Indonesia."
-  tautan: []
+  tautan:
+    - teks: "Situs dan akses awal (beta)"
+      url: "https://rupiahrapi.rapikita.com/"
