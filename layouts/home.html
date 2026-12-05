@@ -1,90 +1,157 @@
 {{ define "main" }}
-{{ $b := hugo.Data.beranda }}
+{{ $m := hugo.Data.meja }}
+{{ $babak := $m.babak }}
 
-{{/* Pembuka: satu layar penuh. Gambar di belakang bergerak lebih lambat; kotak miring jadi lurus saat digulir. */}}
-<section class="pembuka terang">
-  <img class="latar-pembuka" src="{{ $b.gambar_pembuka | relURL }}" alt="" aria-hidden="true" fetchpriority="high">
-  <div class="redup" aria-hidden="true"></div>
-  {{ partial "kepala.html" . }}
-  <div class="judul-pembuka">
-    <div class="kotak-kotak" aria-hidden="true">
-      <span class="kotak" style="--r: -28deg; --y: -6px"></span>
-      <span class="kotak" style="--r: 19deg; --y: 8px"></span>
-      <span class="kotak" style="--r: -14deg; --y: -3px"></span>
-      <span class="kotak" style="--r: 8deg; --y: 5px"></span>
-      <span class="kotak" style="--r: -4deg; --y: -2px"></span>
-      <span></span>
+<header class="atas">
+  <div class="merek-grup">
+    <a class="merek" href="{{ site.Home.RelPermalink }}" data-lompat="0">
+      <span class="merek-utama">Rapi kita.</span>
+      <span class="merek-sub">Perjalanan Achmad</span>
+    </a>
+    {{/* Ciri khas visual RapiKita: 6 kotak berputar lurus mengikuti progres scroll + 1 kotak kosong */}}
+    <div class="kotak-progres" aria-hidden="true">
+      <span style="--r: -28deg"></span>
+      <span style="--r: 20deg"></span>
+      <span style="--r: -15deg"></span>
+      <span style="--r: 11deg"></span>
+      <span style="--r: -7deg"></span>
+      <span style="--r: 4deg"></span>
       <span class="kosong"></span>
     </div>
-    <h1 class="judul-rapi">Rapi kita.</h1>
-    <p class="semboyan">{{ $b.semboyan }}</p>
-    <p class="bukti">{{ $b.bukti }}</p>
   </div>
-</section>
+  <nav aria-label="Menu utama">
+    <a href="#h01" data-lompat="1" onclick="return false">Perjalanan</a>
+    <a href="#kerja" data-lompat="{{ len $babak }}" onclick="return false">Cara Kerja &amp; Karya</a>
+    <a href="{{ "tentang/" | relURL }}">Tentang</a>
+  </nav>
+</header>
 
-<section class="suara kolom-baca" aria-label="Tentang saya">
-  {{ range $b.suara }}<p>{{ . }}</p>{{ end }}
-</section>
-
-{{ partial "pita.html" (dict "isi" $b.pita_jepang "hijau" false) }}
-
-<section class="bagian kolom" aria-labelledby="h-jalan">
-  <h2 id="h-jalan" class="judul-blok">Jalan yang sudah ditempuh</h2>
-  <p class="pengantar">{{ $b.jalan_pengantar }}</p>
-  <ol class="jalan">
-    {{ range hugo.Data.perjalanan }}
-    <li>
-      <p class="jalan-tanggal">{{ .tanggal }}</p>
-      <p>{{ .teks }}</p>
-    </li>
-    {{ end }}
-  </ol>
-</section>
-
-<div class="bagian kolom dua">
-  <section class="utama" aria-labelledby="h-tulisan">
-    <h2 id="h-tulisan" class="judul-blok">Tulisan</h2>
-    {{ $tulisan := first 3 (where site.RegularPages "Section" "tulisan") }}
-    <div class="garis-tebal">
-      {{ with $tulisan }}
-        {{ partial "daftar-tulisan.html" . }}
-        <p class="lanjut"><a href="{{ "tulisan/" | relURL }}">Semua tulisan</a></p>
-      {{ else }}
-        <p class="tulisan-kosong">Tulisan pertama sedang saya tulis.</p>
+<main id="isi">
+  <div id="panggung" aria-label="Linimasa perjalanan Achmad">
+    {{/* Lapisan foto latar per babak */}}
+    <div class="lapis-adegan" aria-hidden="true">
+      <div class="adegan-foto" data-adegan="0" style="opacity: 1">
+        <img src="{{ $m.pembuka.gambar | relURL }}" alt="" style="object-position: 62% 50%" fetchpriority="high">
+      </div>
+      {{ range $i, $b := $babak }}
+      <div class="adegan-foto" data-adegan="{{ add $i 1 }}">
+        <img src="{{ $b.gambar | relURL }}" alt="" style="object-position: {{ $b.posisi | default "62% 50%" }}" loading="lazy">
+      </div>
       {{ end }}
     </div>
-    {{ with $b.pelajaran }}
-    <h3 class="judul-kecil">Pelajaran singkat</h3>
-    <ul class="daftar-serif">
-      {{ range . }}<li>{{ . }}</li>{{ end }}
-    </ul>
-    {{ end }}
-  </section>
-  <section class="samping" aria-labelledby="h-sekarang">
-    <h2 id="h-sekarang" class="judul-blok">Sedang saya kerjakan</h2>
-    <ul class="sekarang">
-      {{ range $b.sekarang.daftar }}<li>{{ . }}</li>{{ end }}
-    </ul>
-    <p class="diperbarui">Diperbarui {{ $b.sekarang.diperbarui }}</p>
-    {{ with $b.sekarang.janji }}
-    <div class="janji">
-      <p class="janji-judul">Janji berikutnya</p>
-      <p>{{ . }}</p>
+
+    <div class="lapis-indigo" aria-hidden="true"></div>
+    <div class="kisi" aria-hidden="true"></div>
+
+    <div class="stops">
+      {{/* Pembuka */}}
+      <section id="top" class="stop aktif" data-nama="Pembuka · 48 Hari Perjalanan">
+        <div class="pembuka-isi">
+          <p class="lencana-hari">{{ $m.pembuka.label }}</p>
+          <h1 class="pembuka-judul">{{ $m.pembuka.judul }}</h1>
+          <p class="pembuka-ringkas">{{ $m.pembuka.ringkas }}</p>
+          <div class="pembuka-aksi">
+            <button type="button" class="tombol-mulai" data-lompat="1">Mulai dari Hari 01 ↓</button>
+            <button type="button" class="tombol-sekunder" data-lompat="{{ len $babak }}">Langsung ke Cara Kerja &amp; Karya</button>
+          </div>
+        </div>
+      </section>
+
+      {{/* 16 Babak Perjalanan Lengkap */}}
+      {{ range $i, $b := $babak }}
+      <section id="{{ $b.id }}" class="stop" data-nama="{{ $b.hari }} · {{ $b.judul }}">
+        <div class="panel">
+          <p class="lencana-hari">
+            <span>{{ $b.hari }}</span>
+            <span aria-hidden="true">·</span>
+            <span class="lencana-tanggal">{{ $b.tanggal }}</span>
+          </p>
+          <h2 class="panel-judul">{{ $b.judul }}</h2>
+          {{ with $b.subjudul }}<p class="panel-sub">{{ . }}</p>{{ end }}
+
+          {{ with $b.kutipan }}
+          <blockquote class="panel-kutipan">{{ . }}</blockquote>
+          {{ end }}
+
+          {{ with $b.paragraf }}
+          <div class="panel-teks">
+            {{ range . }}<p>{{ . }}</p>{{ end }}
+          </div>
+          {{ end }}
+
+          {{ with $b.kartu }}
+          <div class="kartu-grid">
+            {{ range . }}
+            <article class="kartu">
+              <p class="kartu-angka">{{ .angka }}</p>
+              <h3>{{ .judul }}</h3>
+              <p>{{ .teks }}</p>
+            </article>
+            {{ end }}
+          </div>
+          {{ end }}
+
+          {{ with $b.karya }}
+          <div class="karya-list">
+            {{ range . }}
+            <article class="karya-kartu">
+              <div>
+                <h3>{{ .nama }}<span class="karya-status">{{ .status }}</span></h3>
+                <p>{{ .ringkas }}</p>
+              </div>
+              {{ with .url }}
+              <a class="karya-buka" href="{{ . }}" target="_blank" rel="noopener">Buka ↗</a>
+              {{ end }}
+            </article>
+            {{ end }}
+          </div>
+          {{ end }}
+
+          {{ with $b.tautan }}
+          <div class="tautan-aksi">
+            {{ range . }}
+            <a href="{{ .url }}" target="_blank" rel="noopener">{{ .teks }} ↗</a>
+            {{ end }}
+          </div>
+          {{ end }}
+
+          {{ if eq (add $i 1) (len $babak) }}
+          <div class="penutup-baris">
+            <strong>{{ $m.penutup.semboyan }}</strong>
+            <span>{{ $m.penutup.langkah_berikut }}</span>
+            <span>Diperbarui {{ $m.penutup.diperbarui }} · <a href="mailto:{{ $m.penutup.email }}">{{ $m.penutup.email }}</a></span>
+          </div>
+          {{ end }}
+        </div>
+      </section>
+      {{ end }}
     </div>
+  </div>
+
+  {{/* Linimasa Vertikal di sisi kanan */}}
+  <nav class="linimasa" aria-label="Linimasa hari perjalanan">
+    <div class="linimasa-garis" aria-hidden="true"><div class="linimasa-isi"></div></div>
+    <button type="button" class="linimasa-item" data-lompat="0" aria-current="step">
+      <span class="linimasa-label">AWAL</span>
+      <span class="linimasa-dot" aria-hidden="true"></span>
+    </button>
+    {{ range $i, $b := $babak }}
+    <button type="button" class="linimasa-item" data-lompat="{{ add $i 1 }}" aria-label="{{ $b.hari }}: {{ $b.judul }}">
+      <span class="linimasa-label">{{ $b.hari }}</span>
+      <span class="linimasa-dot" aria-hidden="true"></span>
+    </button>
     {{ end }}
-  </section>
-</div>
+  </nav>
 
-<section id="karya" class="kolom" aria-labelledby="h-karya">
-  {{ partial "bagian-karya.html" (dict "judul" "Karya" "id" "h-karya") }}
-</section>
+  {{/* Status babak & tombol cepat di kiri bawah */}}
+  <div class="bawah-bar">
+    <div class="bawah-tombol">
+      <button type="button" id="btn-prev" aria-label="Babak sebelumnya" disabled>↑</button>
+      <button type="button" id="btn-next" aria-label="Babak berikutnya">↓</button>
+    </div>
+    <span class="bawah-status">Pembuka · 48 Hari Perjalanan</span>
+  </div>
 
-{{ partial "pita.html" (dict "isi" $b.pita_indonesia "hijau" true) }}
-
-<section class="bagian kolom-baca" aria-labelledby="h-pegangan">
-  <h2 id="h-pegangan" class="judul-blok">Yang saya pegang</h2>
-  <ul class="daftar-serif besar">
-    {{ range $b.pegangan }}<li>{{ . }}</li>{{ end }}
-  </ul>
-</section>
+  <div class="track" aria-hidden="true"></div>
+</main>
 {{ end }}

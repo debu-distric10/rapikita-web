@@ -13,22 +13,36 @@
   <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
   <meta property="og:locale" content="id_ID">
   <link rel="canonical" href="{{ .Permalink }}">
-  <meta name="theme-color" content="#1f3568">
+  <meta name="theme-color" content="{{ if .IsHome }}#0b1120{{ else }}#1f3568{{ end }}">
   <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
   <link rel="preload" href="{{ "fonts/Figtree-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
-  {{ with resources.Get "css/main.css" | minify | fingerprint }}
-  <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+  <link rel="preload" href="{{ "fonts/Literata-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+  {{ if .IsHome }}
+    {{ with resources.Get "css/meja.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+    {{ end }}
+  {{ else }}
+    {{ with resources.Get "css/main.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+    {{ end }}
   {{ end }}
   {{ range .AlternativeOutputFormats }}
   <link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ site.Title }}">
   {{ end }}
 </head>
-<body>
+<body{{ if .IsHome }} class="meja-body"{{ end }}>
   <a class="lewati" href="#isi">Langsung ke isi halaman</a>
-  {{ if not .IsHome }}{{ partial "kepala.html" . }}{{ end }}
-  <main id="isi">
+  {{ if not .IsHome }}
+    {{ partial "kepala.html" . }}
+    <main id="isi">
+      {{ block "main" . }}{{ end }}
+    </main>
+    {{ partial "kaki.html" . }}
+  {{ else }}
     {{ block "main" . }}{{ end }}
-  </main>
-  {{ partial "kaki.html" . }}
+    {{ with resources.Get "js/meja.js" | minify | fingerprint }}
+    <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+    {{ end }}
+  {{ end }}
 </body>
 </html>

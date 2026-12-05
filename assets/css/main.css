@@ -140,9 +140,17 @@ a:hover { color: var(--biru-tua); text-decoration-thickness: 2px; }
 .redam { color: var(--abu); }
 
 /* Jalan yang sudah ditempuh */
-.jalan { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 32px; }
-.jalan li { border-top: 3px solid var(--tinta); padding: 16px 0 24px; }
-.jalan-tanggal { font-weight: 700; color: var(--biru); margin-bottom: 6px; }
+.jalan { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 40px; }
+.jalan li { border-top: 3px solid var(--tinta); padding: 18px 0 28px; }
+.jalan-tanggal { font-size: 15px; font-weight: 700; color: var(--biru); margin-bottom: 6px; }
+.jalan-judul { font-size: 20px; line-height: 1.3; margin-bottom: 8px; }
+
+/* Cara saya bekerja */
+.cara-kerja { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; }
+.cara-kerja li { border-top: 1px solid var(--garis); padding-top: 20px; }
+.cara-kerja li:nth-child(-n+2) { border-top: 3px solid var(--tinta); }
+.cara-nomor { font-size: 14px; font-weight: 800; letter-spacing: 0.06em; color: var(--biru); margin-bottom: 6px; }
+.cara-judul { font-size: 21px; line-height: 1.3; margin-bottom: 8px; }
 
 /* Tulisan dan yang sedang dikerjakan */
 .dua { display: flex; flex-wrap: wrap; gap: 64px; }
@@ -239,6 +247,8 @@ a:hover { color: var(--biru-tua); text-decoration-thickness: 2px; }
   .pita-isi { padding-bottom: 48px; }
   .pita-teks { font-size: 19px; }
   .bagian { padding-top: 88px; }
+  .jalan, .cara-kerja { grid-template-columns: 1fr; }
+  .cara-kerja li:nth-child(2) { border-top: 1px solid var(--garis); }
   .dua { gap: 72px; }
   .karya-bagian { gap: 48px; padding-block: 96px 112px; }
   .tulisan li { grid-template-columns: minmax(0, 1fr); }

@@ -21,14 +21,26 @@ pita_indonesia:
   teks: "Masalah berikutnya, satu per satu, sesuai kemampuan. Mungkin pertanian, mungkin peternakan."
   gambar: "gambar/indonesia.svg"
 
-jalan_pengantar: "Dari tidak bisa memasang alatnya, sampai tayang di dua toko aplikasi."
+jalan_pengantar: "Dari malam pertama langganan Claude dan bingung memasang alatnya, sampai dua toko aplikasi dan rumah web sendiri."
+
+cara_kerja:
+  pengantar: "Saya bukan programmer. Pekerjaan harian saya di lapangan konstruksi, lalu malam hari dan hari libur saya sisihkan untuk membangun. Begini cara kerja yang saya susun sampai hari ini:"
+  daftar:
+    - judul: "Dipecah kecil, diuji satu per satu"
+      teks: "Setiap fitur dipecah menjadi langkah kecil yang langsung diverifikasi. Tidak mengejar cepat; lebih baik pelan tapi matang dan tidak merusak yang sudah berjalan."
+    - judul: "Dua komputer, satu ritme"
+      teks: "PC Windows untuk menggarap Android dan eksperimen, MacBook khusus untuk iOS dan pengelolaan website. Keduanya saling berkirim catatan lewat papan kabar bersama agar tidak saling menimpa."
+    - judul: "Dua AI yang saling memeriksa"
+      teks: "Saya bekerja bersama Claude dan Antigravity (AV) dengan memori bersama. Yang satu mengerjakan, yang lain menjadi pemeriksa kedua. Keputusan akhir dan izin terbit tetap di tangan saya."
+    - judul: "Teruji di perangkat asli, data milik pengguna"
+      teks: "Aplikasi dijaga dengan lebih dari seribu tes otomatis dan diuji langsung di HP sungguhan. Data keuangan pengguna tidak ditarik ke server — semua tetap tersimpan di perangkat mereka sendiri."
 
 sekarang:
-  diperbarui: "3 Desember 2026"
+  diperbarui: "5 Desember 2026"
   daftar:
-    - "Menjaga YenRapi yang baru tayang."
-    - "Menyiapkan RupiahRapi."
-    - "Membangun situs ini."
+    - "Menyiapkan pembaruan YenRapi 2.3.0 dan tabel pajak Jepang 2027."
+    - "Menyiapkan RupiahRapi untuk kebutuhan di Indonesia."
+    - "Merapikan rumah rapikita.com dan catatan perjalanan di dalamnya."
   # Janji terbuka. Kosongkan ("") supaya tidak tampil. Contoh: "RupiahRapi tayang sebelum 31 Januari 2027."
   janji: ""
 
