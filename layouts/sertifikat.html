@@ -1,0 +1,25 @@
+{{ define "main" }}
+{{ $hariIni := now.Format "2006-01-02" }}
+{{ $kelompok := slice
+  (dict "id" "mulai" "judul" "Baru mulai" "teks" "Tidak perlu bisa pemrograman.")
+  (dict "id" "kode" "judul" "Mau belajar kode" "teks" "Masuk ke pemrograman dan cara kerja AI.")
+  (dict "id" "aplikasi" "judul" "Sudah membuat aplikasi" "teks" "Untuk memperkuat yang sudah kamu buat.") }}
+{{ $dikenal := slice "mulai" "kode" "aplikasi" }}
+{{ $buka := slice }}{{ $tutup := slice }}
+{{ range hugo.Data.sertifikat }}
+  {{ $k := . }}
+  {{ range slice "id" "nama" "url" "kelompok" "untuk_apa" "untuk_siapa" "jam" "hasil" "bahasa" "dicek" }}
+    {{ if not (index $k .) }}{{ errorf "sertifikat.yaml: %s: isian %s kosong" $k.nama . }}{{ end }}
+  {{ end }}
+  {{ if not (in $dikenal .kelompok) }}{{ errorf "sertifikat.yaml: %s: kelompok %s tidak dikenal" .nama .kelompok }}{{ end }}
+  {{ if and .batas (gt $hariIni .batas) }}{{ $tutup = $tutup | append . }}{{ else }}{{ $buka = $buka | append . }}{{ end }}
+{{ end }}
+<div class="kolom">
+  <h1 class="judul-halaman">{{ .Title }}</h1>
+  <p class="lead">Selesai lima pelajaran dan ingin lanjut? Ini kursus gratis dari lembaga resmi, lengkap dengan syaratnya. Yang belum jelas saya tulis belum jelas.</p>
+  {{ range $kelompok }}
+    {{ partial "kelompok-kursus.html" (dict "id" .id "judul" .judul "teks" .teks "kursus" (where $buka "kelompok" .id)) }}
+  {{ end }}
+  {{ partial "kelompok-kursus.html" (dict "id" "tutup" "judul" "Sudah tutup" "teks" "Batas waktunya sudah lewat." "kursus" $tutup) }}
+</div>
+{{ end }}

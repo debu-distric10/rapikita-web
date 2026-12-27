@@ -24,7 +24,7 @@
     <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
     {{ end }}
   {{ else }}
-    {{ with resources.Get "css/main.css" | minify | fingerprint }}
+    {{ with slice (resources.Get "css/main.css") (resources.Get "css/belajar.css") | resources.Concat "css/situs.css" | minify | fingerprint }}
     <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
     {{ end }}
   {{ end }}
@@ -40,6 +40,9 @@
       {{ block "main" . }}{{ end }}
     </main>
     {{ partial "kaki.html" . }}
+    {{ with resources.Get "js/belajar.js" | minify | fingerprint }}
+    <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+    {{ end }}
   {{ else }}
     {{ block "main" . }}{{ end }}
     {{ with resources.Get "js/meja.js" | minify | fingerprint }}
