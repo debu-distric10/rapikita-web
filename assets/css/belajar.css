@@ -77,13 +77,12 @@
 .pelajaran-kecil { color: var(--abu); font: 400 17px/1.6 var(--sans); }
 .pelajaran > section { margin-top: 48px; }
 .pelajaran > section > * + * { margin-top: 16px; }
-.langkah ol { counter-reset: none; }
+
 .langkah > ol > li { position: relative; padding-left: 48px; min-height: 32px; font-size: 18px; }
 .langkah > ol > li + li, .langkah > ol + *, .langkah li > * + * { margin-top: 16px; }
-.langkah > ol { counter-reset: langkah calc(var(--mulai, 1) - 1); }
-.langkah > ol > li { counter-increment: langkah; }
+
 .langkah > ol > li::before {
-  content: counter(langkah); position: absolute; left: 0; top: 0; display: grid; place-items: center;
+  content: counter(list-item); position: absolute; left: 0; top: 0; display: grid; place-items: center;
   width: 32px; height: 32px; background: var(--biru); color: var(--kertas); font-weight: 800; font-size: 17px; line-height: 1;
 }
 .langkah ul { padding-left: 1.2em; list-style: disc; }
