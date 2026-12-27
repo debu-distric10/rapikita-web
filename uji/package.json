@@ -1,0 +1,12 @@
+{
+  "name": "uji-rapikita",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "lihat": "node lihat.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}
