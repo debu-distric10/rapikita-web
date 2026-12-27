@@ -136,8 +136,19 @@
     requestAnimationFrame(jalan);
   }
 
+  // Alamat seperti /perjalanan/#h04 langsung membuka babaknya, tanpa melintas di babak lain.
+  function bukaDariAlamat() {
+    const i = stops.findIndex((s) => s.id && `#${s.id}` === location.hash);
+    if (i < 0) return;
+    window.scrollTo({ top: Math.round(i * jarakPerBabak()), behavior: "instant" });
+    progresHalus = i / (jumlah - 1);
+  }
+
   aturTinggiTrack();
+  bukaDariAlamat();
+  window.addEventListener("hashchange", bukaDariAlamat);
   window.addEventListener("resize", aturTinggiTrack);
   perbarui(hitungProgres());
+  window.addEventListener("load", bukaDariAlamat);
   requestAnimationFrame(jalan);
 })();

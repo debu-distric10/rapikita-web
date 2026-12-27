@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="{{ site.Language.Locale }}">
 <head>
+  {{ $gelap := eq .Layout "perjalanan" }}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {{ $judul := cond .IsHome (printf "%s · Rapi kita" site.Title) (printf "%s · %s" .Title site.Title) }}
@@ -13,12 +14,12 @@
   <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
   <meta property="og:locale" content="id_ID">
   <link rel="canonical" href="{{ .Permalink }}">
-  <meta name="theme-color" content="{{ if .IsHome }}#0b1120{{ else }}#1f3568{{ end }}">
+  <meta name="theme-color" content="{{ if $gelap }}#0b1120{{ else }}#1f3568{{ end }}">
   <link rel="icon" href="{{ "favicon-96.png" | relURL }}" type="image/png" sizes="96x96">
   <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
   <link rel="preload" href="{{ "fonts/Figtree-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ "fonts/Literata-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
-  {{ if .IsHome }}
+  {{ if $gelap }}
     {{ with resources.Get "css/meja.css" | minify | fingerprint }}
     <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
     {{ end }}
@@ -31,9 +32,9 @@
   <link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ site.Title }}">
   {{ end }}
 </head>
-<body{{ if .IsHome }} class="meja-body"{{ end }}>
+<body{{ if $gelap }} class="meja-body"{{ end }}>
   <a class="lewati" href="#isi">Langsung ke isi halaman</a>
-  {{ if not .IsHome }}
+  {{ if not $gelap }}
     {{ partial "kepala.html" . }}
     <main id="isi">
       {{ block "main" . }}{{ end }}

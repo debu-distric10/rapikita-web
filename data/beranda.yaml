@@ -2,7 +2,7 @@
 # Pegangan isi: docs/visi.md
 
 semboyan: "Merapikan hidup bersama, termasuk hidup saya sendiri."
-bukti: "Pekerja konstruksi di Jepang, bukan programmer. Aplikasi pertama saya sudah tayang di App Store dan Google Play."
+bukti: "Bukan programmer. Aplikasi pertama saya sudah tayang di App Store dan Google Play."
 
 # Gambar pembuka. Ganti dengan foto asli (mendatar, bagian bawah agak gelap), mis. gambar/pembuka.jpg
 gambar_pembuka: "gambar/pembuka.svg"
@@ -24,7 +24,7 @@ pita_indonesia:
 jalan_pengantar: "Dari malam pertama langganan Claude dan bingung memasang alatnya, sampai dua toko aplikasi dan rumah web sendiri."
 
 cara_kerja:
-  pengantar: "Saya bukan programmer. Pekerjaan harian saya di lapangan konstruksi, lalu malam hari dan hari libur saya sisihkan untuk membangun. Begini cara kerja yang saya susun sampai hari ini:"
+  pengantar: "Saya bukan programmer. Siang saya bekerja, lalu malam hari dan hari libur saya sisihkan untuk membangun. Begini cara kerja yang saya susun sampai hari ini:"
   daftar:
     - judul: "Dipecah kecil, diuji satu per satu"
       teks: "Setiap fitur dipecah menjadi langkah kecil yang langsung diverifikasi. Tidak mengejar cepat; lebih baik pelan tapi matang dan tidak merusak yang sudah berjalan."
