@@ -26,6 +26,8 @@ sumber:
 Buatkan halaman penghitung uang lembur yang bisa dipakai di HP. Isinya tiga kotak: upah per jam, jumlah jam lembur, dan pengali dengan isi awal 1,25. Beri satu tombol Hitung, lalu tampilkan hasilnya dengan huruf besar. Semua tulisannya bahasa Indonesia.
 {{< /perintah >}}
 
+**Di Claude yang muncul cuma tulisan atau kode?** Buka **Settings**, lalu **Capabilities**, dan nyalakan **Create and edit files** (kadang namanya **Cloud code execution and file creation**). Kembali ke chat, lalu kirim lagi pesannya.
+
 3. Coba dengan angka yang sudah kamu tahu jawabannya: upah **1.200**, jam **5**, pengali **1,25**. Hasilnya harus **7.500**.
 4. Hasilnya bukan 7.500? Kirim pesan ini, lalu coba lagi. Kalau sudah benar, lewati.
 

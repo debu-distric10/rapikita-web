@@ -149,6 +149,10 @@
   window.addEventListener("hashchange", bukaDariAlamat);
   window.addEventListener("resize", aturTinggiTrack);
   perbarui(hitungProgres());
-  window.addEventListener("load", bukaDariAlamat);
+  // Tata letak bisa bergeser sampai foto selesai dimuat, tetapi pembaca yang sudah menggulir jangan ditarik kembali.
+  let sudahDisentuh = false;
+  ["wheel", "touchstart", "pointerdown", "keydown"].forEach((e) =>
+    window.addEventListener(e, () => { sudahDisentuh = true; }, { once: true, passive: true }));
+  window.addEventListener("load", () => { if (!sudahDisentuh) bukaDariAlamat(); });
   requestAnimationFrame(jalan);
 })();

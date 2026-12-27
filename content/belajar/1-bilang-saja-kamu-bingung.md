@@ -27,13 +27,14 @@ sumber:
 
 2. Buka aplikasinya, lalu masuk pakai akun Google. Umurmu harus sudah 18 tahun.
 3. Kalau diminta nomor HP, tulis nomormu, lalu masukkan kode yang datang lewat SMS. Ini untuk mencegah akun palsu. Kode itu cukup diketik di aplikasinya, jangan diberikan ke siapa pun.
+
+   **Nomormu tidak bisa menerima SMS?** Pakai aplikasi [Google Gemini](https://play.google.com/store/apps/details?id=com.google.android.apps.bard&hl=id), cukup dengan akun Google. Di iPhone, cari namanya di App Store. Lalu langsung ke langkah 5.
+
 4. Kalau ditawari paket berbayar, lewati saja. Yang gratis sudah cukup.
 5. Salin pesan di bawah ini, tempel di kotak tulis Claude, sambung dengan pekerjaanmu, lalu kirim.
 
 {{< perintah >}}
 Saya baru pertama kali memakai AI dan bingung mulai dari mana. Beri saya satu hal kecil yang bisa saya coba sekarang di chat ini, paling lama 5 menit, dan berguna untuk sehari-hari. Jelaskan dengan bahasa Indonesia yang sederhana. Pekerjaan saya:
 {{< /perintah >}}
-
-**Nomormu tidak bisa menerima SMS?** Pakai aplikasi [Google Gemini](https://play.google.com/store/apps/details?id=com.google.android.apps.bard&hl=id), cukup dengan akun Google. Langkah 5 sama.
 
 **Jangan dikirim ke AI:** foto kartu identitas, nomor rekening, kata sandi, dan slip gaji yang masih ada namanya.

@@ -29,6 +29,20 @@ test('alamat babak langsung membuka babaknya', async () => {
   await page.waitForFunction(() => document.querySelector('.stop.aktif')?.id === 'h24', null, { timeout: 1500 });
 });
 
+test('foto yang terlambat datang tidak menarik pembaca kembali', async () => {
+  const page = await halamanBaru(mesin);
+  await page.route('**/*.jpg', async (r) => { await new Promise((s) => setTimeout(s, 1500)); await r.continue(); });
+  await page.goto(`${situs.url}/perjalanan/#h04`, { waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => scrollY > 0);
+  await page.mouse.wheel(0, 2500);
+  await page.waitForTimeout(400);
+  const dibaca = await page.evaluate(() => scrollY);
+  assert.equal(await page.evaluate(() => document.readyState), 'interactive');
+  await page.waitForLoadState('load');
+  await page.waitForTimeout(300);
+  assert.ok(Math.abs(await page.evaluate(() => scrollY) - dibaca) < 50);
+});
+
 test('jenis pekerjaan tidak disebut di situs maupun data', async () => {
   const daftar = [];
   for (const [dir, akhiran] of [[folder, '.html'], [path.join(akar, 'data'), '.yaml']]) {
