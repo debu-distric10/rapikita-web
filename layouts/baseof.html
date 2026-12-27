@@ -2,6 +2,7 @@
 <html lang="{{ site.Language.Locale }}">
 <head>
   {{ $gelap := eq .Layout "perjalanan" }}
+  {{ $peta := or .IsHome (and .IsSection (eq .Section "belajar")) }}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {{ $judul := cond .IsHome site.Params.judulBeranda (printf "%s · %s" .Title site.Title) }}
@@ -32,7 +33,7 @@
   <link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ site.Title }}">
   {{ end }}
 </head>
-<body{{ if $gelap }} class="meja-body"{{ end }}>
+<body{{ if $gelap }} class="meja-body"{{ else if $peta }} class="peta-body"{{ end }}>
   <a class="lewati" href="#isi">Langsung ke isi halaman</a>
   {{ if not $gelap }}
     {{ partial "kepala.html" . }}

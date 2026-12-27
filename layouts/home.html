@@ -1,6 +1,15 @@
 {{ define "main" }}
-<article class="kolom bacaan">
-  <h1 class="judul-halaman">Rapi kita</h1>
-  <p class="lead"><a href="{{ "perjalanan/" | relURL }}">Perjalanan</a> &middot; <a href="{{ "tentang/" | relURL }}">Tentang</a></p>
-</article>
+<div class="peta-panggung">
+  <div class="kolom peta-susunan">
+    <div>
+      <h1>Saya juga mulai dari nol. <span class="utuh">Pelan-pelan,</span> kita mulai bareng.</h1>
+      <p class="peta-siapa">Achmad, pembuat YenRapi</p>
+    </div>
+    <div>{{ partial "peta.html" . }}</div>
+  </div>
+</div>
+<section class="kolom beranda-lanjut">
+  <h2><a href="{{ "sertifikat/" | relURL }}">Sertifikat gratis</a></h2>
+  <p>Kursus gratis untuk lanjut belajar, lengkap dengan syaratnya.</p>
+</section>
 {{ end }}

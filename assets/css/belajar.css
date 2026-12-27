@@ -20,3 +20,101 @@
   .kursus-kelompok { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
   .kursus-judul { position: sticky; top: 24px; align-self: start; padding-top: 24px; }
 }
+
+.tombol {
+  display: flex; justify-content: center; align-items: center; min-height: 56px; padding: 12px 24px;
+  border: 0; border-radius: 6px; background: var(--biru); color: var(--kertas);
+  font: 700 18px/1.3 var(--sans); text-align: center; text-decoration: none; cursor: pointer;
+}
+.tombol:hover { background: var(--biru-tua); color: var(--kertas); }
+
+/* Peta beranda: arah B, dipilih Achmad 27 Des 2026. Kotak miring menjadi lurus saat selesai. */
+.peta-body .kepala { max-width: none; padding-inline: max(var(--pinggir), calc((100vw - var(--lebar)) / 2 + var(--pinggir))); background: var(--biru); color: var(--kertas); }
+.peta-panggung { background: var(--biru); color: var(--kertas); }
+.peta-susunan { display: grid; gap: 32px; padding-block: 20px 56px; }
+.peta-susunan > * { min-width: 0; }
+.peta-susunan h1 { font-size: clamp(34px, 5.4vw, 60px); font-weight: 800; line-height: 1.06; letter-spacing: -0.03em; text-wrap: balance; }
+.utuh { white-space: nowrap; }
+.peta-siapa { margin-top: 14px; font: 400 18px/1.5 var(--serif); }
+.peta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.peta li { display: grid; min-width: 0; }
+.peta li:nth-child(1) { --r: -5deg; }
+.peta li:nth-child(2) { --r: 4deg; }
+.peta li:nth-child(3) { --r: -3.5deg; }
+.peta li:nth-child(4) { --r: 5deg; }
+.peta li:nth-child(5) { --r: -4deg; }
+.peta li:nth-child(6) { --r: 3deg; }
+.peta li > * {
+  display: flex; flex-direction: column; min-width: 0; min-height: 150px; padding: 12px 10px;
+  border: 2px solid color-mix(in srgb, var(--kertas) 55%, var(--biru)); background: var(--biru); color: var(--kertas);
+  text-decoration: none; transform: rotate(var(--r));
+  transition: transform 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.15), background-color 0.4s, border-color 0.4s;
+}
+.peta li > a:hover { border-color: var(--kertas); color: var(--kertas); }
+.peta-nomor { font-size: 30px; font-weight: 800; line-height: 1; margin-bottom: 10px; }
+.peta-judul { margin-top: auto; font-weight: 700; line-height: 1.25; }
+.peta-ket { margin-top: 2px; font-size: 15px; line-height: 1.4; }
+.peta li[data-keadaan="di-sini"] > a { background: var(--emas); border-color: var(--emas); color: var(--tinta); }
+.peta li[data-keadaan="di-sini"] > a:hover { border-color: var(--kertas); }
+.peta li[data-keadaan="selesai"] > a { background: var(--kertas); border-color: var(--kertas); color: var(--biru); transform: none; }
+.peta li[data-nomor="6"] > * { border-color: var(--emas); }
+.peta-panggung .tombol { margin-top: 32px; background: var(--emas); color: var(--tinta); }
+.peta-panggung .tombol:hover { background: var(--kertas); }
+.peta-simpan { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; margin-top: 14px; font-size: 15px; }
+.peta-simpan button {
+  min-height: 44px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer;
+  font: 600 15px/1.5 var(--sans); text-decoration: underline; text-underline-offset: 3px;
+}
+.beranda-lanjut { padding-block: 40px 0; }
+.beranda-lanjut h2 { font-size: 24px; line-height: 1.25; }
+.beranda-lanjut h2 a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Pelajaran */
+.pelajaran-nomor { padding-top: clamp(24px, 5vw, 56px); color: var(--abu); font-weight: 600; }
+.pelajaran h1 { margin-top: 8px; font-size: clamp(34px, 5.6vw, 56px); font-weight: 800; line-height: 1.06; letter-spacing: -0.03em; text-wrap: balance; }
+.pelajaran h2 { font-size: 26px; line-height: 1.2; }
+.pelajaran .isi-tulisan { font-size: 19px; line-height: 1.7; }
+.pelajaran-kecil { color: var(--abu); font: 400 17px/1.6 var(--sans); }
+.pelajaran > section { margin-top: 48px; }
+.pelajaran > section > * + * { margin-top: 16px; }
+.langkah ol { counter-reset: none; }
+.langkah > ol > li { position: relative; padding-left: 48px; min-height: 32px; font-size: 18px; }
+.langkah > ol > li + li, .langkah > ol + *, .langkah li > * + * { margin-top: 16px; }
+.langkah > ol { counter-reset: langkah calc(var(--mulai, 1) - 1); }
+.langkah > ol > li { counter-increment: langkah; }
+.langkah > ol > li::before {
+  content: counter(langkah); position: absolute; left: 0; top: 0; display: grid; place-items: center;
+  width: 32px; height: 32px; background: var(--biru); color: var(--kertas); font-weight: 800; font-size: 17px; line-height: 1;
+}
+.langkah ul { padding-left: 1.2em; list-style: disc; }
+.perintah { position: relative; padding: 16px; background: var(--dasar); }
+.perintah figcaption { margin-bottom: 8px; font-weight: 700; }
+.perintah pre { margin: 0; font: 400 17px/1.55 var(--sans); white-space: pre-wrap; overflow-wrap: anywhere; }
+.perintah button {
+  min-height: 48px; margin-top: 12px; padding: 0 24px; border: 2px solid var(--biru); border-radius: 6px;
+  background: var(--kertas); color: var(--biru); font: 700 17px/1 var(--sans); cursor: pointer;
+}
+.perintah button:hover { background: var(--biru); color: var(--kertas); }
+[data-kabar]:empty { display: none; }
+.perintah [data-kabar], .selesai [data-kabar] { margin-top: 8px; font-weight: 600; }
+.layar { display: block; width: min(100%, 300px); height: auto; border: 1px solid var(--garis); border-radius: 6px; }
+.berhasil { padding: 20px; border: 3px solid var(--biru); }
+.pengalaman { padding: 20px; background: var(--emas); }
+.pengalaman p { font: 400 19px/1.6 var(--serif); }
+.selesai { margin-top: 48px; }
+.selesai .tombol { width: 100%; max-width: 380px; }
+.selesai .tombol[aria-pressed="true"] { background: var(--dasar); color: var(--biru); box-shadow: inset 0 0 0 2px var(--biru); }
+.selesai > a { display: inline-flex; align-items: center; min-height: 48px; margin-top: 8px; font-weight: 600; }
+.sumber { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--garis); color: var(--abu); font-size: 15px; }
+.sumber li a { display: inline-block; padding-block: 6px; }
+.sumber p + p, .sumber ul + p { margin-top: 8px; }
+
+@media (min-width: 900px) {
+  .peta-susunan { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 72px; align-items: center; padding-block: 40px 80px; }
+  .peta { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .peta li > * { min-height: 178px; padding: 16px; }
+  .peta-panggung .tombol { max-width: 380px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .peta li > * { transition: none; }
+}
