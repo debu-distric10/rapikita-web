@@ -2,6 +2,7 @@
   <div class="kotak-kecil" aria-hidden="true">
     <span></span><span></span><span></span><span></span><span></span><span></span><span class="kosong"></span>
   </div>
+  <p class="kaki-tautan"><a href="{{ "perjalanan/" | relURL }}">Perjalanan</a> <a href="{{ "karya/" | relURL }}">Karya</a></p>
   <p>Mau menyapa? <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
-  <p>&copy; {{ now.Year }} Achmad &middot; <a href="{{ "tulisan/index.xml" | relURL }}">RSS</a></p>
+  <p>&copy; {{ now.Year }} Achmad{{ if (site.GetPage "/tulisan").RegularPages }} &middot; <a href="{{ "tulisan/index.xml" | relURL }}">RSS</a>{{ end }}</p>
 </footer>

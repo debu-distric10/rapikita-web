@@ -1,12 +1,9 @@
 ---
 title: "Tentang"
-description: "Siapa Achmad dan apa yang sedang dikerjakannya."
+description: "Siapa Achmad, dan aplikasi apa saja yang sudah dibuatnya."
+layout: tentang
+# Letak foto wajah di static/, misalnya "gambar/achmad.jpg". Kosong berarti tidak tampil.
+foto: ""
 ---
 
-Saya Achmad, orang Indonesia yang tinggal dan bekerja di Jepang.
-
-Di sela pekerjaan, saya belajar membuat aplikasi. Yang pertama adalah YenRapi, aplikasi keuangan untuk orang Indonesia di Jepang. Aplikasi itu sekarang tayang di App Store dan Google Play.
-
-Situs ini tempat saya mencatat perjalanannya: apa yang saya buat, apa yang saya pelajari, dan apa yang saya pikirkan di tengah jalan.
-
-Kalau ingin menyapa, tulis ke [yenrapi.app@gmail.com](mailto:yenrapi.app@gmail.com).
+Saya Achmad, orang Indonesia di Jepang yang antusias dengan dunia IT dan pemrograman dengan AI. Saya mulai dari nol: malam pertama saja saya sudah bingung memasang alatnya. Sekarang YenRapi, aplikasi buatan saya, ada di Google Play dan App Store.

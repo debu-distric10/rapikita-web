@@ -33,3 +33,11 @@ test('semua halaman, tautan, dan berkas di dalam situs menjawab 200', async () =
 test('kegagalan membangun menyebut pesan Hugo', { skip: tayang }, async () => {
   await assert.rejects(bangun({ tulis: { 'layouts/home.html': '{{ errorf "sengaja" }}' } }), /sengaja/);
 });
+
+test('judul halaman', async () => {
+  for (const alamat of await semuaAlamat(situs.url)) {
+    const [, judul] = (await ambil(alamat)).match(/<title>([^<]*)<\/title>/);
+    if (alamat === '/') assert.equal(judul, 'Rapi kita · Belajar AI dari nol');
+    else assert.match(judul, /^.+ · Rapi kita$/, alamat);
+  }
+});

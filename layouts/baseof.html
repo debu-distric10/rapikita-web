@@ -4,7 +4,7 @@
   {{ $gelap := eq .Layout "perjalanan" }}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {{ $judul := cond .IsHome (printf "%s · Rapi kita" site.Title) (printf "%s · %s" .Title site.Title) }}
+  {{ $judul := cond .IsHome site.Params.judulBeranda (printf "%s · %s" .Title site.Title) }}
   {{ $deskripsi := .Description | default site.Params.deskripsi }}
   <title>{{ $judul }}</title>
   <meta name="description" content="{{ $deskripsi }}">
