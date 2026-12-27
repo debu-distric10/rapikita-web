@@ -117,3 +117,6 @@
 @media (prefers-reduced-motion: reduce) {
   .peta li > * { transition: none; }
 }
+
+/* Nama situs juga tombol: cukup besar untuk jempol. */
+.kepala > a { display: inline-flex; align-items: center; min-height: 44px; }

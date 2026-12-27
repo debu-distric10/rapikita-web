@@ -183,10 +183,10 @@ a:hover { color: var(--biru-tua); text-decoration-thickness: 2px; }
 .karya-daftar { flex: 1 1 420px; min-width: 0; }
 .karya-item { border-top: 3px solid var(--tinta); padding-top: 20px; }
 .karya-item + .karya-item { border-top: 1px solid var(--garis); margin-top: 24px; }
-.nomor-karya { font-size: 15px; font-weight: 700; color: var(--biru); margin-bottom: 4px; }
+.nomor-karya { font-size: 17px; font-weight: 700; color: var(--biru); margin-bottom: 4px; }
 .karya-item.belum .nomor-karya, .karya-item.belum .ringkas { color: var(--abu); }
 .karya-item h3 { font-size: 26px; line-height: 1.25; }
-.waktu-tayang { margin-top: 4px; font-size: 15px; color: var(--abu); }
+.waktu-tayang { margin-top: 4px; font-size: 17px; color: var(--abu); }
 .ringkas { margin: 8px 0; max-width: 36em; }
 .tautan-baris { display: flex; flex-wrap: wrap; gap: 0 24px; font-weight: 700; }
 .tautan-baris a { display: inline-flex; align-items: center; min-height: 44px; }
