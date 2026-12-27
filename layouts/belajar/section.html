@@ -1,0 +1,11 @@
+{{ define "main" }}
+<div class="peta-panggung">
+  <div class="kolom peta-susunan">
+    <div>
+      <h1>{{ .Title }}</h1>
+      <p class="peta-siapa">Lima pelajaran, masing-masing 10 menit, cukup dari HP. Urutannya boleh kamu lompati.</p>
+    </div>
+    <div>{{ partial "peta.html" . }}</div>
+  </div>
+</div>
+{{ end }}

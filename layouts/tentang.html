@@ -1,0 +1,15 @@
+{{ define "main" }}
+<div class="kolom">
+  <h1 class="judul-halaman">{{ .Title }}</h1>
+  <div class="tentang-isi">
+    {{ with .Params.foto }}{{ with images.Config (printf "static/%s" .) }}
+    <img class="tentang-foto" src="{{ $.Params.foto | relURL }}" alt="Foto Achmad" width="{{ .Width }}" height="{{ .Height }}">
+    {{ end }}{{ end }}
+    <div class="lead">
+      {{ .Content }}
+      <p class="lanjut"><a href="{{ "perjalanan/" | relURL }}">Baca perjalanan lengkapnya</a></p>
+    </div>
+  </div>
+  {{ partial "bagian-karya.html" (dict "judul" "Yang saya buat" "id" "karya") }}
+</div>
+{{ end }}

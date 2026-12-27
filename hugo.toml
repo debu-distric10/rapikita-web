@@ -1,23 +1,29 @@
 baseURL = "https://rapikita.com/"
 locale = "id"
 defaultContentLanguage = "id"
-title = "Achmad"
+title = "Rapi kita"
 # Hanya halaman, bagian, dan RSS yang dipakai.
 disableKinds = ["taxonomy", "term"]
 
 [params]
-  deskripsi = "Achmad, orang Indonesia di Jepang. Merapikan hidup bersama: aplikasi yang saya buat, tulisan, dan catatan perjalanannya."
+  judulBeranda = "Rapi kita · Belajar AI dari nol"
+  deskripsi = "Belajar memakai AI dari nol, cukup dari HP. Lima pelajaran, masing-masing 10 menit, sampai kamu punya satu karya kecil buatan sendiri."
   email = "yenrapi.app@gmail.com"
 
+# Bagian yang belum ada isinya otomatis tidak tampil (lihat layouts/_partials/kepala.html).
+[[menu.main]]
+  name = "Belajar"
+  pageRef = "/belajar"
+  weight = 10
+[[menu.main]]
+  name = "Sertifikat"
+  pageRef = "/sertifikat"
+  weight = 20
 [[menu.main]]
   name = "Tulisan"
   pageRef = "/tulisan"
-  weight = 10
-[[menu.main]]
-  name = "Karya"
-  pageRef = "/karya"
-  weight = 20
+  weight = 30
 [[menu.main]]
   name = "Tentang"
   pageRef = "/tentang"
-  weight = 30
+  weight = 40

@@ -136,8 +136,23 @@
     requestAnimationFrame(jalan);
   }
 
+  // Alamat seperti /perjalanan/#h04 langsung membuka babaknya, tanpa melintas di babak lain.
+  function bukaDariAlamat() {
+    const i = stops.findIndex((s) => s.id && `#${s.id}` === location.hash);
+    if (i < 0) return;
+    window.scrollTo({ top: Math.round(i * jarakPerBabak()), behavior: "instant" });
+    progresHalus = i / (jumlah - 1);
+  }
+
   aturTinggiTrack();
+  bukaDariAlamat();
+  window.addEventListener("hashchange", bukaDariAlamat);
   window.addEventListener("resize", aturTinggiTrack);
   perbarui(hitungProgres());
+  // Tata letak bisa bergeser sampai foto selesai dimuat, tetapi pembaca yang sudah menggulir jangan ditarik kembali.
+  let sudahDisentuh = false;
+  ["wheel", "touchstart", "pointerdown", "keydown"].forEach((e) =>
+    window.addEventListener(e, () => { sudahDisentuh = true; }, { once: true, passive: true }));
+  window.addEventListener("load", () => { if (!sudahDisentuh) bukaDariAlamat(); });
   requestAnimationFrame(jalan);
 })();

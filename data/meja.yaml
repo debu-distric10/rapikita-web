@@ -4,7 +4,7 @@
 pembuka:
   label: "19 OKTOBER — 5 DESEMBER 2026 · 48 HARI"
   judul: "Bukan programmer. Hanya merapikan hidup, satu malam demi satu malam."
-  ringkas: "Saya Achmad, pekerja konstruksi Indonesia di Jepang. Ini catatan perjalanan utuh saya sejak malam pertama berlangganan Claude sampai punya dua aplikasi, tayang di Google Play dan App Store, serta menyusun cara kerja dengan dua komputer dan dua AI."
+  ringkas: "Saya Achmad, orang Indonesia di Jepang yang antusias dengan dunia IT dan pemrograman dengan AI. Ini catatan perjalanan utuh saya sejak malam pertama berlangganan Claude sampai punya dua aplikasi, tayang di Google Play dan App Store, serta menyusun cara kerja dengan dua komputer dan dua AI."
   gambar: "gambar/perjalanan/01.jpg"
   petunjuk: "Gulir ke bawah untuk mengikuti perjalanan dari Hari 01"
 
@@ -62,7 +62,7 @@ babak:
     kutipan: "“Saya bukan programmer, dan itu tidak apa-apa.”"
     paragraf:
       - "Pada 25 Oktober, di tengah menggarap YenRapi, satu pikiran lain ikut berjalan: nanti suatu hari saya pulang ke Indonesia. Maka RupiahRapi mulai disiapkan sebagai pasangan YenRapi untuk kebutuhan di tanah air."
-      - "Esoknya saya mulai memberanikan diri bercerita di Instagram. Awalnya bingung harus tampil seperti apa. Akhirnya saya sadar tidak perlu berpura-pura jadi ahli teknologi — cukup bicara apa adanya, rendah hati, dan jujur bahwa saya pekerja lapangan yang sedang belajar membuat alat yang berguna."
+      - "Esoknya saya mulai memberanikan diri bercerita di Instagram. Awalnya bingung harus tampil seperti apa. Akhirnya saya sadar tidak perlu berpura-pura jadi ahli teknologi — cukup bicara apa adanya, rendah hati, dan jujur bahwa saya pemula yang sedang belajar membuat alat yang berguna."
 
   - id: "h10"
     hari: "HARI 10–13"
@@ -120,13 +120,13 @@ babak:
     bulan: "NOV"
     tanggal: "11–14 November 2026"
     judul: "Wajah baru 2.0 dan lahirnya kantor kecil"
-    subjudul: "Kerja lapangan 07.00–18.00, lanjut membangun di malam hari"
+    subjudul: "Kerja 07.00–18.00, lanjut membangun di malam hari"
     gambar: "gambar/perjalanan/04.jpg"
     posisi: "68% 45%"
     kutipan: "“Saya kerja jam 7 pagi sampai 6 malam, malamnya lanjut develop — gimana kalau kita bikin tim kecil?”"
     paragraf:
       - "Dari masukan awal, tampilan YenRapi dirombak total menjadi versi 2.0.0 'Wajah baru' dengan dompet kartu yang jauh lebih enak dilihat. Saya belajar mengesampingkan selera pribadi demi kemudahan orang banyak."
-      - "Di tengah jadwal kerja konstruksi dari pagi sampai sore tiap Senin–Sabtu, saya sadar tenaga saya terbatas. Dari situlah lahir gagasan membagi peran dengan AI seperti kantor kecil — ada yang fokus kode, ada yang fokus pemeriksaan, ada yang bantu materi cerita."
+      - "Di tengah jadwal kerja dari pagi sampai sore tiap Senin–Sabtu, saya sadar tenaga saya terbatas. Dari situlah lahir gagasan membagi peran dengan AI seperti kantor kecil — ada yang fokus kode, ada yang fokus pemeriksaan, ada yang bantu materi cerita."
 
   - id: "h28"
     hari: "HARI 28–31"
@@ -234,7 +234,7 @@ babak:
         ringkas: "Aplikasi keuangan untuk orang Indonesia di Jepang: Yen & Rupiah, foto slip gaji, dan target tabungan."
         url: "https://yenrapi.rapikita.com/"
       - nama: "RupiahRapi"
-        status: "Akses awal (Beta)"
+        status: "Tayang · Android"
         ringkas: "Aplikasi keuangan untuk kebutuhan sehari-hari di Indonesia, disiapkan untuk saat pulang nanti."
         url: "https://rupiahrapi.rapikita.com/"
       - nama: "Kantor RapiKita"

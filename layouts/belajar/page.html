@@ -1,0 +1,59 @@
+{{ define "main" }}
+{{ $p := .Params }}
+{{ range slice "title" "description" "nomor" "weight" "cerita" "cerita_asal" "tugas" "berhasil" "dicek" "sumber" }}
+  {{ if not (index $p .) }}{{ errorf "%s: isian %s kosong" $.File.Path . }}{{ end }}
+{{ end }}
+{{ $semua := .CurrentSection.RegularPages.ByWeight }}
+{{ $lanjut := index (where $semua "Params.nomor" (add $p.nomor 1)) 0 }}
+<article class="pelajaran kolom-baca">
+  <header class="pelajaran-kepala">
+    <p class="pelajaran-nomor">Pelajaran {{ $p.nomor }} dari 5, 10 menit</p>
+    <h1>{{ .Title }}</h1>
+    <p class="lead" data-bagian="untuk-apa">{{ .Description }}</p>
+  </header>
+
+  <div class="isi-tulisan" data-bagian="cerita">
+    {{ $p.cerita | $.RenderString (dict "display" "block") }}
+    <p class="pelajaran-kecil"><a href="{{ "perjalanan/" | relURL }}#{{ $p.cerita_asal }}">Cerita lengkapnya</a></p>
+  </div>
+
+  <section class="langkah" data-bagian="langkah">
+    <h2>Langkahnya</h2>
+    {{ .Content }}
+    <p class="pelajaran-kecil">Contoh di sini memakai Claude. Alat lain juga bisa, caranya mirip.</p>
+  </section>
+
+  <section class="tugas" data-bagian="tugas">
+    <h2>Tugasmu</h2>
+    {{ $p.tugas | $.RenderString (dict "display" "block") }}
+  </section>
+
+  <section class="berhasil" data-bagian="berhasil">
+    <h2>Berhasil kalau</h2>
+    {{ $p.berhasil | $.RenderString (dict "display" "block") }}
+  </section>
+
+  {{ with $p.pengalaman }}
+  <section class="pengalaman" data-bagian="pengalaman">
+    <h2>Dari Achmad</h2>
+    {{ . | $.RenderString (dict "display" "block") }}
+  </section>
+  {{ end }}
+
+  <div class="selesai" data-bagian="selesai">
+    <button type="button" class="tombol" data-tandai="{{ $p.nomor }}" aria-pressed="false" hidden>Tandai selesai</button>
+    <p data-kabar role="status"></p>
+    {{ with $lanjut }}
+    <a href="{{ .RelPermalink }}">Lanjut ke pelajaran {{ .Params.nomor }}: {{ .Title }}</a>
+    {{ else }}
+    <a href="{{ "sertifikat/" | relURL }}">Lihat kursus gratis</a>
+    {{ end }}
+  </div>
+
+  <footer class="sumber" data-bagian="sumber">
+    <p>Sumber:</p>
+    <ul>{{ range $p.sumber }}<li><a href="{{ .url }}">{{ .teks }}</a></li>{{ end }}</ul>
+    <p>Dicek {{ time.Format ":date_long" (time.AsTime $p.dicek) }}. Ditulis dengan bantuan AI.</p>
+  </footer>
+</article>
+{{ end }}

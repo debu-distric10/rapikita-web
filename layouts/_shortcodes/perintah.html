@@ -1,0 +1,7 @@
+{{/* Contoh perintah dengan tombol salin. untuk="Kerja di Jepang" boleh tidak ada. */ -}}
+<figure class="perintah">
+  {{ with .Get "untuk" }}<figcaption>{{ . }}</figcaption>{{ end }}
+  <pre data-teks>{{ trim .Inner "\r\n" }}</pre>
+  <button type="button" data-salin hidden>Salin</button>
+  <p data-kabar role="status"></p>
+</figure>

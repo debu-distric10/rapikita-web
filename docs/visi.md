@@ -31,6 +31,6 @@ File ini tidak ikut terbit (Hugo hanya memproses folder `content/`).
 
 ## Akibatnya untuk desain
 
-- Beranda dibuka dengan suara Achmad (visi atau semboyan dengan kata-kata sendiri), lalu tulisan. Bukan etalase produk dan bukan daftar tanggal.
+- Beranda dibuka dengan suara Achmad (visi atau semboyan dengan kata-kata sendiri), lalu peta jalan. Bukan etalase produk dan bukan daftar tanggal.
 - Karya (YenRapi, RupiahRapi, dan seterusnya) adalah bagian dari perjalanan, bukan pusat situs.
 - Isi diary tidak disalin ke situs. Tulisan di situs ditulis ulang oleh Achmad untuk umum.

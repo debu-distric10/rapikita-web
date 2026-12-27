@@ -1,0 +1,25 @@
+{{/* Satu kelompok kursus. Dipanggil dengan dict "id" "judul" "teks" "kursus". Kelompok kosong tidak tampil. */}}
+{{ with .kursus }}
+<section class="kursus-kelompok" data-kelompok="{{ $.id }}">
+  <div class="kursus-judul"><h2>{{ $.judul }}</h2><p>{{ $.teks }}</p></div>
+  <div class="kursus-daftar">
+    {{ range . }}
+    <article data-kursus="{{ .id }}"{{ with .batas }} data-batas="{{ . }}"{{ end }}>
+      <h3><a href="{{ .url }}">{{ .nama }}</a></h3>
+      {{ with .batas }}<p class="kursus-tutup" data-tutup{{ if ne $.id "tutup" }} hidden{{ end }}>Sudah tutup</p>{{ end }}
+      {{ with .catatan }}<p class="kursus-catatan">{{ . }}</p>{{ end }}
+      <p>{{ .untuk_apa }}</p>
+      <dl>
+        <dt>Untuk siapa</dt><dd>{{ .untuk_siapa }}</dd>
+        <dt>Lamanya</dt><dd>{{ .jam }}</dd>
+        <dt>Yang didapat</dt><dd>{{ .hasil }}</dd>
+        {{ with .syarat }}<dt>Syarat</dt><dd>{{ . }}</dd>{{ end }}
+        <dt>Bahasa</dt><dd>{{ .bahasa }}</dd>
+        {{ with .batas }}<dt>Batas waktu</dt><dd>{{ time.Format ":date_long" (time.AsTime .) }}</dd>{{ end }}
+      </dl>
+      <p class="kursus-dicek">Dicek {{ time.Format ":date_long" (time.AsTime .dicek) }}</p>
+    </article>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

@@ -183,10 +183,10 @@ a:hover { color: var(--biru-tua); text-decoration-thickness: 2px; }
 .karya-daftar { flex: 1 1 420px; min-width: 0; }
 .karya-item { border-top: 3px solid var(--tinta); padding-top: 20px; }
 .karya-item + .karya-item { border-top: 1px solid var(--garis); margin-top: 24px; }
-.nomor-karya { font-size: 15px; font-weight: 700; color: var(--biru); margin-bottom: 4px; }
+.nomor-karya { font-size: 17px; font-weight: 700; color: var(--biru); margin-bottom: 4px; }
 .karya-item.belum .nomor-karya, .karya-item.belum .ringkas { color: var(--abu); }
 .karya-item h3 { font-size: 26px; line-height: 1.25; }
-.waktu-tayang { margin-top: 4px; font-size: 15px; color: var(--abu); }
+.waktu-tayang { margin-top: 4px; font-size: 17px; color: var(--abu); }
 .ringkas { margin: 8px 0; max-width: 36em; }
 .tautan-baris { display: flex; flex-wrap: wrap; gap: 0 24px; font-weight: 700; }
 .tautan-baris a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -197,6 +197,8 @@ a:hover { color: var(--biru-tua); text-decoration-thickness: 2px; }
 .kaki { padding-block: 96px 56px; color: var(--abu); font-size: 15px; }
 .kaki p + p { margin-top: 8px; }
 .kaki a { color: var(--abu); }
+.kaki-tautan { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.kaki-tautan a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 .kotak-kecil { display: flex; gap: 10px; margin-bottom: 20px; }
 .kotak-kecil span { width: 14px; height: 14px; background: var(--biru); }
 .kotak-kecil .kosong { background: none; border: 2px solid var(--emas-tua); }
@@ -208,6 +210,10 @@ a:hover { color: var(--biru-tua); text-decoration-thickness: 2px; }
 }
 .lead { margin-top: 20px; max-width: 28em; font: 400 clamp(19px, 2.2vw, 23px)/1.5 var(--serif); }
 .blok { padding-top: 56px; }
+.tentang-isi { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px 48px; margin-top: 12px; }
+.tentang-foto { width: 200px; height: auto; margin-top: 20px; border-radius: 6px; }
+.tentang-isi .lead { flex: 1 1 320px; max-width: 34em; }
+.lead .lanjut { font: 600 17px/1.6 var(--sans); margin-top: 20px; }
 .kolom > .karya-bagian { padding-block: 56px 40px; }
 
 /* Bacaan: satu kolom sempit, huruf berkait, jarak baris lega. */

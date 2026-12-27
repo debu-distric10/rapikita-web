@@ -1,0 +1,24 @@
+{{/* Peta jalan: lima pelajaran dan satu kotak karya. HTML ini adalah keadaan "baru datang";
+     belajar.js memperbaruinya dari tanda selesai di perangkat pembaca. */}}
+{{ $semua := where site.RegularPages.ByWeight "Section" "belajar" }}
+<ol class="peta" data-peta>
+  {{ range $semua }}
+  <li data-nomor="{{ .Params.nomor }}" data-keadaan="{{ if eq .Params.nomor 1 }}di-sini{{ else }}belum{{ end }}">
+    <a href="{{ .RelPermalink }}">
+      <span class="peta-nomor">{{ .Params.nomor }}</span>
+      <span class="peta-judul">{{ .Title }}</span>
+      <span class="peta-ket" data-ket>{{ if eq .Params.nomor 1 }}Kamu di sini{{ else }}10 menit{{ end }}</span>
+    </a>
+  </li>
+  {{ end }}
+  <li data-nomor="6" data-keadaan="belum">
+    <div>
+      <span class="peta-judul">Karyamu dipajang</span>
+      <span class="peta-ket" data-ket>Sedang disiapkan</span>
+    </div>
+  </li>
+</ol>
+{{ with index $semua 0 }}
+<a class="tombol" data-tombol-utama data-lanjut="{{ "sertifikat/" | relURL }}" href="{{ .RelPermalink }}">Mulai pelajaran 1, 10 menit</a>
+{{ end }}
+<p class="peta-simpan"><span>Kemajuanmu disimpan di perangkat ini saja.</span> <button type="button" data-mulai-lagi hidden>Mulai lagi</button></p>

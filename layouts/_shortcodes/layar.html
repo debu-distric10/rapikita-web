@@ -1,0 +1,6 @@
+{{- /* Gambar layar HP. src di dalam static/, alt wajib. */ -}}
+{{- $src := .Get "src" -}}{{- $alt := .Get "alt" -}}
+{{- if not $alt }}{{ errorf "%s: gambar %s tanpa alt" .Page.File.Path $src }}{{ end -}}
+{{- with images.Config (printf "static/%s" $src) -}}
+<img class="layar" src="{{ $src | relURL }}" alt="{{ $alt }}" width="{{ .Width }}" height="{{ .Height }}" loading="lazy">
+{{- end -}}
